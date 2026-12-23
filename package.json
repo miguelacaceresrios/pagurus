@@ -1,0 +1,11 @@
+{
+  "name": "pagurus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Abre una caja y mejora el repo olvidado que salga.",
+  "scripts": {
+    "medir": "node herramientas/medir.js",
+    "test": "node --test"
+  }
+}

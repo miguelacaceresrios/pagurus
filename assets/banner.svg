@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Pagurus: abre una caja y mejora el repo olvidado que salga">
+  <rect width="1200" height="360" fill="#1b1f21"/>
+  <g transform="translate(90 60) scale(0.57)" fill="#f3c43c" shape-rendering="crispEdges">
+    <path d="M175 35h70v70h-70zM175 105h70v70h-70zM105 35h70v70h-70zM245 35h70v70h-70zM105 175h70v70h-70zM245 175h70v70h-70zM35 175h70v70h-70zM315 175h70v70h-70zM35 245h70v70h-70zM315 245h70v70h-70z"/>
+  </g>
+  <text x="400" y="170" fill="#eef1ef" font-family="'Saira Condensed', Impact, 'Arial Narrow', sans-serif" font-size="120" font-weight="700" letter-spacing="4">PAGURUS</text>
+  <text x="404" y="222" fill="#a9b3b3" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30">Abre una caja y mejora el repo olvidado que salga.</text>
+  <g shape-rendering="crispEdges">
+    <rect x="404" y="256" width="120" height="14" fill="#5b8cff"/>
+    <rect x="534" y="256" width="120" height="14" fill="#a06bff"/>
+    <rect x="664" y="256" width="120" height="14" fill="#e64ce0"/>
+    <rect x="794" y="256" width="120" height="14" fill="#f25555"/>
+    <rect x="924" y="256" width="120" height="14" fill="#f3c43c"/>
+  </g>
+</svg>

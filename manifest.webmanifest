@@ -1,0 +1,12 @@
+{
+  "name": "Pagurus",
+  "short_name": "Pagurus",
+  "description": "Abre una caja y mejora el repo que salga.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0e0f",
+  "theme_color": "#0c0e0f",
+  "icons": [{ "src": "assets/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
