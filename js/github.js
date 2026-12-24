@@ -9,12 +9,22 @@
     } catch {
       throw new Error(P.t("No hay conexión con GitHub."));
     }
+    // Cuántas consultas quedan y cuándo se renuevan, para avisar antes de quedarse sin ninguna.
+    const quedan = res.headers?.get("x-ratelimit-remaining"), vuelve = res.headers?.get("x-ratelimit-reset");
+    if (quedan != null) P.limite = { quedan: Number(quedan), vuelve: Number(vuelve) * 1000 };
     if (res.status === 409) return []; // repo sin commits
     if (res.status === 404) throw new Error(P.t("GitHub no encuentra ese usuario o repo. Revisa cómo está escrito."));
-    if (res.status === 403 || res.status === 429) throw new Error(P.t("GitHub llegó al límite de consultas por hora."));
+    // Un 403 con consultas de sobra es otro problema (repo bloqueado, por ejemplo), no el límite.
+    if (res.status === 429 || (res.status === 403 && (quedan == null || quedan === "0"))) {
+      throw new Error(vuelve
+        ? P.t("GitHub llegó al límite de consultas por hora. Vuelve a las {hora}.", { hora: P.hora(Number(vuelve) * 1000) })
+        : P.t("GitHub llegó al límite de consultas por hora."));
+    }
     if (!res.ok) throw new Error(P.t("GitHub respondió con el error {n}.", { n: res.status }));
     return res.json();
   };
+
+  P.hora = (t) => new Date(t).toLocaleTimeString(P.idioma === "en" ? "en" : "es", { hour: "2-digit", minute: "2-digit" });
 
   P.aRepo = (r) => ({
     nombre: r.name,

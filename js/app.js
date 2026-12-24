@@ -541,7 +541,9 @@
     $("user").value = usuario;
     try { if (!LOCAL.sinEnlace) history.replaceState(null, "", `?u=${encodeURIComponent(usuario)}${location.hash}`); } catch { /* abierta como archivo */ }
     pintarTodo();
-    decir(falla ? `${falla} ${t("Se usa la última lista guardada.")}` : vivos.length ? plural(vivos.length, "{n} repo público de {u}", "{n} repos públicos de {u}", { u: usuario }) : t("{u} no tiene repos públicos.", { u: usuario }), Boolean(falla));
+    const resumen = vivos.length ? plural(vivos.length, "{n} repo público de {u}", "{n} repos públicos de {u}", { u: usuario }) : t("{u} no tiene repos públicos.", { u: usuario });
+    const pocas = P.limite && P.limite.quedan < 10 ? ` ${t("Quedan {n} consultas a GitHub hasta las {hora}.", { n: P.limite.quedan, hora: P.hora(P.limite.vuelve) })}` : "";
+    decir(falla ? `${falla} ${t("Se usa la última lista guardada.")}` : resumen + pocas, Boolean(falla));
     const de = est;
     await Promise.all(est.pendientes.filter((p) => p.meta).map((p) => comprobar(p, true)));
     if (est === de && !revelando && !document.activeElement?.closest("#w0")) pintarRepo();

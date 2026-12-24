@@ -101,6 +101,12 @@ test("listarRepos sigue las páginas y explica los errores", async () => {
     await assert.rejects(P.listarRepos("nadie"), /no encuentra/);
     globalThis.fetch = async () => ({ ok: false, status: 403 });
     await assert.rejects(P.listarRepos("u"), /límite/);
+    const cabeceras = (h) => ({ get: (k) => h[k] ?? null });
+    globalThis.fetch = async () => ({ ok: false, status: 403, headers: cabeceras({ "x-ratelimit-remaining": "0", "x-ratelimit-reset": "1893456000" }) });
+    await assert.rejects(P.listarRepos("u"), /límite de consultas por hora\. Vuelve a las/);
+    assert.equal(P.limite.quedan, 0);
+    globalThis.fetch = async () => ({ ok: false, status: 403, headers: cabeceras({ "x-ratelimit-remaining": "42" }) });
+    await assert.rejects(P.listarRepos("u"), /error 403/);
   } finally {
     globalThis.fetch = real;
   }

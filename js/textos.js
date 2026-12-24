@@ -120,7 +120,9 @@
     "Escribe un usuario de GitHub, por ejemplo octocat.": "Type a GitHub username, for example octocat.",
     "Funciona con cualquier perfil. Solo se leen repos públicos.": "Works with any profile. Only public repos are read.",
     "No hay conexión con GitHub.": "Can't reach GitHub.", "GitHub no encuentra ese usuario o repo. Revisa cómo está escrito.": "GitHub can't find that user or repo. Check the spelling.",
-    "GitHub llegó al límite de consultas por hora.": "GitHub's hourly request limit was reached.", "GitHub respondió con el error {n}.": "GitHub answered with error {n}.",
+    "GitHub llegó al límite de consultas por hora.": "GitHub's hourly request limit was reached.",
+    "GitHub llegó al límite de consultas por hora. Vuelve a las {hora}.": "GitHub's hourly request limit was reached. It resets at {hora}.",
+    "Quedan {n} consultas a GitHub hasta las {hora}.": "{n} GitHub requests left until {hora}.", "GitHub respondió con el error {n}.": "GitHub answered with error {n}.",
 
     // Niveles y primer paso
     "Olvidado": "Forgotten", "Poco trabajado": "Barely touched", "A medio camino": "Halfway there", "Trabajado": "Well worked", "De los más trabajados": "Among the most worked",
