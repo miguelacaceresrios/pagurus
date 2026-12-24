@@ -9,6 +9,8 @@
 
 <p align="center">English · <a href="README.es.md">Español</a></p>
 
+<p align="center">[![Pruebas](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml/badge.svg)](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml)</p>
+
 ---
 
 <p align="center">
@@ -24,6 +26,10 @@ Pagurus picks the repo you should improve next. Type a GitHub username, open a c
 It only reads public repos. No account, no install. Available in English and Spanish.
 
 > The name comes from the hermit crab, which inspects shells until it picks the next one.
+
+<p align="center">
+  <img src="assets/captura.en.png" alt="The Pagurus app with a profile loaded and a closed case" width="100%">
+</p>
 
 ## How to play
 
@@ -88,7 +94,9 @@ npm run medir -- your-username
 
 ## Publishing on GitHub Pages
 
-In the repo: **Settings → Pages → Deploy from a branch**, branch `main`, folder `/ (root)`. A minute later it is live at `https://your-username.github.io/pagurus/`.
+In the repo: **Settings → Pages → Source: GitHub Actions**. The `pagina.yml` workflow publishes the page on every push to `main` and once a day, counting your commits first, so your own profile always uses measured activity. It is live at `https://your-username.github.io/pagurus/`.
+
+You can also run it by hand from the **Actions** tab. `pruebas.yml` runs the tests on every push and pull request.
 
 ## Limits
 

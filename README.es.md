@@ -9,6 +9,8 @@
 
 <p align="center"><a href="README.md">English</a> · Español</p>
 
+<p align="center">[![Pruebas](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml/badge.svg)](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml)</p>
+
 ---
 
 <p align="center">
@@ -24,6 +26,10 @@ Pagurus elige por ti qué repo mejorar. Escribes un usuario de GitHub, abres una
 Solo lee repos públicos. No necesita cuenta ni instalación. Está en español e inglés.
 
 > El nombre viene del cangrejo ermitaño, que revisa conchas hasta elegir la siguiente.
+
+<p align="center">
+  <img src="assets/captura.png" alt="La app Pagurus con un perfil cargado y una caja cerrada" width="100%">
+</p>
 
 ## Cómo se juega
 
@@ -88,7 +94,9 @@ npm run medir -- tu-usuario
 
 ## Publicar en GitHub Pages
 
-En el repo: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`. En un minuto queda en `https://tu-usuario.github.io/pagurus/`.
+En el repo: **Settings → Pages → Source: GitHub Actions**. El flujo `pagina.yml` publica la página en cada push a `main` y una vez al día, contando antes tus commits, así tu propio perfil siempre usa la actividad medida. Queda en `https://tu-usuario.github.io/pagurus/`.
+
+También se puede correr a mano desde la pestaña **Actions**. `pruebas.yml` corre las pruebas en cada push y pull request.
 
 ## Límites
 

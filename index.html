@@ -71,11 +71,13 @@
 </section>
 </main>
 <script>
-// Solo existen en tu equipo (git los ignora): publicada, pedirlos solo daría 404.
+// local.js solo existe en tu equipo (git lo ignora): publicada, pedirlo solo daría 404.
 if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-  document.write('<script src="js/local.js"><\/script><script src="js/actividad.js"><\/script>');
+  document.write('<script src="js/local.js"><\/script>');
 }
 </script>
+<!-- actividad.js lo crea "npm run medir" en tu equipo, o el flujo pagina.yml al publicar. -->
+<script src="js/actividad.js"></script>
 <script src="js/ideas.js"></script>
 <script src="js/ideas.en.js"></script>
 <script src="js/textos.js"></script>

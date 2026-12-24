@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import "../js/textos.js";
 import "../js/reglas.js";
 import "../js/github.js";
 
