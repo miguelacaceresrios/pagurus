@@ -1,88 +1,90 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Pagurus" width="100%">
+  <img src="assets/banner.en.svg" alt="Pagurus" width="100%">
 </p>
 
 <p align="center">
-  Una ruleta de cajas que sortea uno de tus repos de GitHub.<br>
-  Mientras más olvidado esté, más fácil sale.
+  A case-opening roulette that draws one of your GitHub repos.<br>
+  The more forgotten it is, the more likely you are to get it.
 </p>
+
+<p align="center">English · <a href="README.es.md">Español</a></p>
 
 ---
 
-## Qué es
+## What it is
 
-Pagurus elige por ti qué repo mejorar. Escribes un usuario de GitHub, abres una caja y te toca un repo. Te pones una meta, haces commits y el repo se ilumina en tu colección.
+Pagurus picks the repo you should improve next. Type a GitHub username, open a case and you get a repo. Set a goal, make commits, and the repo lights up in your collection.
 
-Solo lee repos públicos. No necesita cuenta ni instalación.
+It only reads public repos. No account, no install. Available in English and Spanish.
 
-> El nombre viene del cangrejo ermitaño, que revisa conchas hasta elegir la siguiente.
+> The name comes from the hermit crab, which inspects shells until it picks the next one.
 
-## Cómo se juega
+## How to play
 
-1. Escribe un usuario de GitHub (o pega la dirección del perfil).
-2. Abre una caja, o un lote de 3 o 5.
-3. Escribe qué vas a dejar listo en cada repo que salga.
-4. Haz commits y súbelos. Sin commits nuevos la meta no se cierra.
-5. El repo mejorado queda iluminado en tu colección.
+1. Type a GitHub username, or paste the profile address.
+2. Open one case, or a batch of 3 or 5.
+3. Write what you will finish in each repo you get.
+4. Commit and push. Without new commits the goal can't be closed.
+5. The improved repo stays lit in your collection.
 
-La caja queda cerrada hasta resolver todos sus repos. Puedes rendirte gratis una vez por semana; si repites, esperas 24 horas.
+The case stays locked until you deal with every repo in it. You can give up for free once a week; do it again and you wait 24 hours.
 
-En **Ideas** hay otra caja con 100 proyectos de backend para empezar de cero. Esa no se bloquea y puedes agregar los tuyos.
+**Ideas** holds another case with 160 projects to start from scratch. It never locks. Choose a pack by category (backend, web, mobile, games, data and more), follow a ready-made plan, or create your own packs with the ideas you want.
 
-## Rareza
+## Rarity
 
-Los repos con menos actividad son los más comunes.
+The least active repos are the most common.
 
-| Color | Repos | Probabilidad |
+| Color | Repos | Chance |
 | --- | --- | --- |
-| 🟡 Dorado | El 5 % más trabajado | 0,26 % |
-| 🔴 Rojo | Hasta el 15 % | 0,64 % |
-| 🩷 Rosa | Hasta el 30 % | 3,2 % |
-| 🟣 Morado | Hasta el 55 % | 15,98 % |
-| 🔵 Azul | El resto | 79,92 % |
+| 🟡 Gold | The 5% most worked | 0.26% |
+| 🔴 Red | Up to 15% | 0.64% |
+| 🩷 Pink | Up to 30% | 3.2% |
+| 🟣 Purple | Up to 55% | 15.98% |
+| 🔵 Blue | The rest | 79.92% |
 
-Si un color queda vacío, su parte pasa a los demás. La página muestra la probabilidad real de cada repo.
+If a color is empty, its share goes to the others. The page always shows the real chance of each repo.
 
 <details>
-<summary>Cómo se mide la actividad</summary>
+<summary>How activity is measured</summary>
 
-- **Medida:** cada commit vale 1 punto y pierde la mitad de su valor cada 90 días. Hay que contarlos antes (ver abajo).
-- **Estimada:** usa el tamaño del repo y la fecha del último push, con la misma pérdida de valor. Se usa para cualquier usuario no medido.
+- **Measured:** each commit is worth 1 point and loses half its value every 90 days. They must be counted first (see below).
+- **Estimated:** uses the repo's size and the date of its last push, with the same decay. Used for any user who hasn't been measured.
 
 </details>
 
-## Empezar
+## Getting started
 
-Abre `index.html` en el navegador. Eso es todo: sin dependencias ni compilación.
+Open `index.html` in your browser. That's all: no dependencies, no build.
 
-- Enlazar un perfil: `index.html?u=octocat`
-- Publicada en la web, se puede instalar como app y funciona sin conexión.
-- El progreso se guarda en el navegador, por usuario. En **Colección** puedes descargar y restaurar una copia.
+- Link to a profile: `index.html?u=octocat`. Add `&lang=en` or `&lang=es` to choose the language.
+- Once it is on the web, it can be installed as an app and works offline.
+- Progress is saved in the browser, per user. In **Collection** you can download and restore a copy.
 
-## Opcional
+## Optional
 
-**Contar commits reales** (Node 20+ y git). Crea `js/actividad.js`, que git ignora:
+**Count real commits** (Node 20+ and git). It creates `js/actividad.js`, which git ignores:
 
 ```sh
-npm run medir -- tu-usuario
+npm run medir -- your-username
 ```
 
-**Ajustes propios.** Crea `js/local.js` (también ignorado) para cargar tu usuario al abrir o dejar repos fuera:
+**Your own settings.** Create `js/local.js` (also ignored) to load your user on start or keep repos out:
 
 ```js
 (globalThis.Pagurus ??= {}).local = {
   usuario: "octocat",
-  excluir: ["repo-que-no-quiero"],
+  excluir: ["repo-i-dont-want"],
 };
 ```
 
-**Pruebas:** `npm test`
+**Tests:** `npm test`
 
-## Publicar en GitHub Pages
+## Publishing on GitHub Pages
 
-En el repo: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`. En un minuto queda en `https://tu-usuario.github.io/pagurus/`.
+In the repo: **Settings → Pages → Deploy from a branch**, branch `main`, folder `/ (root)`. A minute later it is live at `https://your-username.github.io/pagurus/`.
 
-## Límites
+## Limits
 
-- GitHub permite 60 consultas por hora sin iniciar sesión.
-- Pagurus comprueba que haya commits, no que la meta esté bien hecha. Eso lo decides tú.
+- GitHub allows 60 requests per hour without signing in.
+- Pagurus checks that there are commits, not that the goal was done well. That part is up to you.

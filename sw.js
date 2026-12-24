@@ -2,7 +2,7 @@
 const COPIA = "pagurus";
 const ARCHIVOS = [
   "./", "css/pagurus.css", "assets/icono.svg", "manifest.webmanifest",
-  "js/ideas.js", "js/reglas.js", "js/sorteo.js", "js/progreso.js",
+  "js/ideas.js", "js/ideas.en.js", "js/textos.js", "js/packs.js", "js/reglas.js", "js/sorteo.js", "js/progreso.js",
   "js/github.js", "js/icono.js", "js/caja.js", "js/sonido.js", "js/app.js",
 ];
 

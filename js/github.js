@@ -7,12 +7,12 @@
     try {
       res = await fetch("https://api.github.com/" + ruta, P.token ? { headers: { authorization: `Bearer ${P.token}` } } : undefined);
     } catch {
-      throw new Error("No hay conexión con GitHub.");
+      throw new Error(P.t("No hay conexión con GitHub."));
     }
     if (res.status === 409) return []; // repo sin commits
-    if (res.status === 404) throw new Error("GitHub no encuentra ese usuario o repo. Revisa cómo está escrito.");
-    if (res.status === 403 || res.status === 429) throw new Error("GitHub llegó al límite de consultas por hora.");
-    if (!res.ok) throw new Error(`GitHub respondió con el error ${res.status}.`);
+    if (res.status === 404) throw new Error(P.t("GitHub no encuentra ese usuario o repo. Revisa cómo está escrito."));
+    if (res.status === 403 || res.status === 429) throw new Error(P.t("GitHub llegó al límite de consultas por hora."));
+    if (!res.ok) throw new Error(P.t("GitHub respondió con el error {n}.", { n: res.status }));
     return res.json();
   };
 

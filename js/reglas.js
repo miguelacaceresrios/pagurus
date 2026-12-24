@@ -40,10 +40,10 @@
 
   P.primerPaso = (x, hoy = Date.now()) => {
     if (x.primera) return x.primera;
-    if (x.tipo === "idea") return "Escribe en una frase qué debe hacer la primera versión.";
-    if (!x.lenguaje) return "Deja una primera versión que corra de principio a fin.";
+    if (x.tipo === "idea") return P.t("Escribe en una frase qué debe hacer la primera versión.");
+    if (!x.lenguaje) return P.t("Deja una primera versión que corra de principio a fin.");
     return P.diasQuieto(x.ultimo, hoy) <= 30
-      ? "Elige una sola mejora, ciérrala y publica una versión."
-      : "Haz que vuelva a correr y decide: seguir, reescribir o archivar.";
+      ? P.t("Elige una sola mejora, ciérrala y publica una versión.")
+      : P.t("Haz que vuelva a correr y decide: seguir, reescribir o archivar.");
   };
 })();

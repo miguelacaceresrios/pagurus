@@ -19,18 +19,18 @@
     return null;
   };
 
-  P.nuevoProgreso = () => ({ cambios: {}, mias: [], historial: [], mejorados: {}, pendientes: [], castigo: 0, rendidas: [] });
+  P.nuevoProgreso = () => ({ cambios: {}, mias: [], historial: [], mejorados: {}, pendientes: [], castigo: 0, rendidas: [], packs: [], pack: "" });
 
   P.exportar = (est, usuario, ahora = Date.now()) => {
-    const { cambios, mias, historial, mejorados, pendientes, castigo, rendidas } = est;
-    return JSON.stringify({ pagurus: 2, usuario, guardado: new Date(ahora).toISOString(), cambios, mias, historial, mejorados, pendientes, castigo, rendidas }, null, 2);
+    const { cambios, mias, historial, mejorados, pendientes, castigo, rendidas, packs } = est;
+    return JSON.stringify({ pagurus: 2, usuario, guardado: new Date(ahora).toISOString(), cambios, mias, historial, mejorados, pendientes, castigo, rendidas, packs }, null, 2);
   };
 
   // Lee una copia y devuelve solo lo que reconoce. Lanza un error si no es de Pagurus.
   P.importar = (texto) => {
     let d;
-    try { d = JSON.parse(texto); } catch { throw new Error("Ese texto no es una copia válida."); }
-    if (![1, 2].includes(d?.pagurus)) throw new Error("Esa copia no es de Pagurus.");
+    try { d = JSON.parse(texto); } catch { throw new Error(P.t("Ese texto no es una copia válida.")); }
+    if (![1, 2].includes(d?.pagurus)) throw new Error(P.t("Esa copia no es de Pagurus."));
     const cadena = (v, max = 400) => (typeof v === "string" ? v.slice(0, max) : "");
     const numero = (v) => (Number.isFinite(v) && v > 0 ? v : 0);
     const nivel = (v) => ([0, 1, 2, 3, 4].includes(v) ? v : 0);
@@ -59,6 +59,9 @@
       pendientes: lista(d.pendientes ?? [d.pendiente]).filter((p) => cadena(p.ficha?.nombre) && numero(p.t)).slice(0, 5).map(pendiente),
       castigo: Math.min(numero(d.castigo), Date.now() + P.CASTIGO),
       rendidas: (Array.isArray(d.rendidas) ? d.rendidas : []).filter((t) => numero(t) && t <= Date.now()).slice(-50),
+      packs: lista(d.packs).filter((x) => cadena(x.id).startsWith("m:") && cadena(x.nombre) && Array.isArray(x.ideas)).map((x) => ({
+        id: cadena(x.id), nombre: cadena(x.nombre, 40), ideas: x.ideas.filter((i) => cadena(i)).slice(0, 500),
+      })),
     };
   };
 })();

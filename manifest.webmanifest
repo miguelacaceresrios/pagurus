@@ -1,8 +1,8 @@
 {
   "name": "Pagurus",
   "short_name": "Pagurus",
-  "description": "Abre una caja y mejora el repo que salga.",
-  "lang": "es",
+  "description": "Open a case and improve the forgotten repo you get.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

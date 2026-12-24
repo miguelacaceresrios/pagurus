@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import "../js/ideas.js";
+import "../js/ideas.en.js";
+import "../js/textos.js";
+import "../js/packs.js";
 import "../js/reglas.js";
 import "../js/sorteo.js";
 import "../js/github.js";
@@ -115,12 +118,12 @@ test("las ideas tienen nombre único, primera entrega y nivel válido", () => {
   for (const x of ideas) assert.ok(x.que && x.primera && P.NIVELES.idea[x.nivel], x.nombre);
 });
 
-test("son 100 ideas, diez por área, y la mayoría con base en C#", () => {
+test("son 160 ideas, diez por categoría, y la mayoría con base en C#", () => {
   const { ideas } = P;
-  assert.equal(ideas.length, 100);
+  assert.equal(ideas.length, 160);
   for (const g of new Set(ideas.map((x) => x.grupo))) assert.equal(ideas.filter((x) => x.grupo === g).length, 10, g);
   for (const x of ideas) assert.ok(x.demuestra && x.tec, x.nombre);
-  assert.ok(ideas.filter((x) => x.tec.includes("C#")).length >= 70);
+  assert.ok(ideas.filter((x) => x.tec.includes("C#")).length >= 110);
 });
 
 test("un repo pendiente bloquea la caja y el castigo la cierra 24 horas exactas", () => {
@@ -133,7 +136,7 @@ test("un repo pendiente bloquea la caja y el castigo la cierra 24 horas exactas"
 
 test("exportar e importar devuelve el mismo progreso", () => {
   const e = {
-    cambios: { "r:a": false }, castigo: HOY, rendidas: [HOY],
+    cambios: { "r:a": false }, castigo: HOY, rendidas: [HOY], packs: [{ id: "m:9", nombre: "Mi pack", ideas: ["m:1"] }],
     mias: [{ id: "m:1", tipo: "idea", nombre: "Mía", que: "Algo", nivel: 1, origen: "Tuya", propia: true }],
     historial: [{ tipo: "repo", nombre: "a", t: HOY, meta: "Que corra", estado: "cumplido" }],
     mejorados: { a: { veces: 2, t: HOY, meta: "Que corra" } },
@@ -187,4 +190,41 @@ test("rendirse es gratis una vez cada siete días", () => {
 test("los archivos que se publican no llevan datos de una persona", async () => {
   for (const f of ["js/ideas.js", "js/app.js", "js/github.js", "js/reglas.js", "js/progreso.js", "index.html", "herramientas/medir.js"])
     assert.doesNotMatch(await readFile(new URL("../" + f, import.meta.url), "utf8"), /miguel|caceres|isometrical|@gmail/i, f);
+});
+
+test("todo texto que usa la aplicación tiene su versión en inglés", async () => {
+  const leer = (f) => readFile(new URL("../" + f, import.meta.url), "utf8");
+  const js = (await Promise.all(["app", "github", "reglas", "progreso"].map((f) => leer(`js/${f}.js`)))).join("\n");
+  const html = (await leer("index.html")).replace(/<head>[\s\S]*?<\/head>|<script[\s\S]*?<\/script>/g, "");
+  const usados = [
+    ...[...js.matchAll(/\bt\(\s*"([^"]+)"/g)].map((m) => m[1]),
+    ...[...js.matchAll(/(?:\bt\(|plural\()[^\n]*?\? "([^"]+)" : (?:t\()?"([^"]+)"/g)].flatMap((m) => [m[1], m[2]]),
+    ...[...js.matchAll(/plural\([^,"]+, "([^"]+)", "([^"]+)"/g)].flatMap((m) => [m[1], m[2]]),
+    ...[...html.matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter((s) => /[a-z]{3}/i.test(s) && !["Pagurus", "github.com/"].includes(s)),
+    ...[...html.matchAll(/(?:placeholder|aria-label)="([^"]+)"/g)].map((m) => m[1]),
+    ...Object.values(P.NIVELES).flat(), ...P.ideas.map((x) => x.grupo), ...P.PLANES.map((p) => p.nombre),
+  ];
+  assert.ok(usados.length > 120);
+  assert.deepEqual([...new Set(usados)].filter((s) => !(s in P.EN)), []);
+  for (const [es, en] of Object.entries(P.EN)) assert.deepEqual((en.match(/\{\w+\}/g) ?? []).sort(), (es.match(/\{\w+\}/g) ?? []).sort(), es);
+});
+
+test("las ideas están completas en inglés", () => {
+  assert.deepEqual(Object.keys(P.ideasEn).sort(), P.ideas.map((x) => x.nombre).sort());
+  for (const [n, v] of Object.entries(P.ideasEn)) assert.ok(v.length === 4 && v.every(Boolean) && !/[áéíóúñ¿]/i.test(v.join("")), n);
+  assert.equal(new Set(Object.values(P.ideasEn).map((v) => v[0])).size, P.ideas.length);
+});
+
+test("los planes solo nombran ideas que existen y ningún pack queda vacío", () => {
+  const nombres = new Set(P.ideas.map((x) => x.nombre));
+  for (const p of P.PLANES) if (Array.isArray(p.cuales)) assert.deepEqual(p.cuales.filter((n) => !nombres.has(n)), [], p.nombre);
+  const packs = P.armarPacks(P.ideas.map((x) => ({ ...x, id: "i:" + x.nombre })));
+  assert.equal(new Set(packs.map((p) => p.id)).size, packs.length);
+  assert.ok(packs.every((p) => p.ideas.length >= 3));
+  assert.equal(packs.filter((p) => p.tipo === "categoria").length, 16);
+});
+
+test("un pack propio ignora ideas que ya no existen", () => {
+  const [ultimo] = P.armarPacks([{ id: "a", nombre: "A" }], [{ id: "m:1", nombre: "Mío", ideas: ["a", "borrada"] }]).slice(-1);
+  assert.deepEqual([ultimo.tipo, ultimo.ideas.map((x) => x.id)], ["propio", ["a"]]);
 });

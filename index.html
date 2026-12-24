@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Pagurus</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Abre una caja y mejora el repo olvidado que salga. Funciona con cualquier usuario de GitHub.">
+<meta name="description" content="Open a case and improve the forgotten repo you get. Works with any GitHub user, in English and Spanish.">
 <meta name="theme-color" content="#0c0e0f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
 <header><div class="w">
 <h1>Pagurus</h1>
 <nav aria-label="Vistas"><a href="#caja">Caja</a><a href="#coleccion">Colección</a><a href="#ideas">Ideas</a></nav>
+<button id="idioma" lang="en"></button>
 <button id="snd" aria-pressed="true">Sonido: sí</button>
 </div>
 <form id="buscar" role="search"><div class="w">
@@ -35,9 +36,16 @@
 <div class="esc" id="e1"><div class="fondo"></div><div class="tiras" id="s1"></div><i></i><button class="abre" data-abre="1" aria-label="Abrir la caja de ideas"></button></div>
 <div class="w res" id="w1" aria-live="polite"></div>
 <div class="w sec">
-<h2>Ideas en la caja</h2>
+<div class="top"><h2>Packs</h2><button id="crear">Crear pack</button></div>
+<p class="note">Elige de dónde sale la idea. Un plan junta proyectos que van bien juntos.</p>
+<div id="packs"></div>
+</div>
+<div class="w sec" id="contenido">
+<div class="top"><h2 id="titulo-pack">Contenido del pack</h2><div class="acts" id="de-pack"><button id="editar">Editar pack</button><button id="borrar">Borrar pack</button></div></div>
+<form id="editor" hidden><p class="note">Marca las ideas que quieras. Puedes buscar y también agregar las tuyas abajo.</p>
+<div class="acts"><input id="pnombre" placeholder="Nombre del pack" aria-label="Nombre del pack" maxlength="40"><button class="go">Guardar pack</button><button type="button" id="cancelar">Cancelar</button></div><p id="cuenta" role="status"></p></form>
 <div class="odds" id="odds1"></div>
-<div class="acts"><input id="q1" type="search" placeholder="Buscar idea" aria-label="Buscar idea"><select id="area" aria-label="Área"></select><button data-solo="1">Dejar solo las que se ven</button><button data-todos="1">Marcar todas</button><button data-inicial="1">Selección inicial</button></div>
+<div class="acts"><input id="q1" type="search" placeholder="Buscar idea" aria-label="Buscar idea"><button data-solo="1">Dejar solo las que se ven</button><button data-todos="1">Marcar todas</button><button data-inicial="1">Selección inicial</button></div>
 <div class="list" id="list1"></div>
 <form id="f"><input id="iname" placeholder="Nombre de tu idea" maxlength="60" aria-label="Nombre de tu idea" required><input id="idesc" placeholder="Qué hace, en una frase" maxlength="160" aria-label="Descripción"><button>Agregar idea</button></form>
 </div>
@@ -65,6 +73,9 @@
 <script src="js/local.js"></script>
 <script src="js/actividad.js"></script>
 <script src="js/ideas.js"></script>
+<script src="js/ideas.en.js"></script>
+<script src="js/textos.js"></script>
+<script src="js/packs.js"></script>
 <script src="js/reglas.js"></script>
 <script src="js/sorteo.js"></script>
 <script src="js/progreso.js"></script>
