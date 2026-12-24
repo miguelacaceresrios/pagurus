@@ -11,6 +11,12 @@
 
 ---
 
+<p align="center">
+  <img src="assets/apertura.en.svg" alt="Opening a case: the roulette stops on a gold repo" width="100%">
+</p>
+
+<p align="center"><b><a href="https://miguelacaceresrios.github.io/pagurus/">Try it live →</a></b></p>
+
 ## What it is
 
 Pagurus picks the repo you should improve next. Type a GitHub username, open a case and you get a repo. Set a goal, make commits, and the repo lights up in your collection.

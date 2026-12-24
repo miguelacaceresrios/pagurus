@@ -11,6 +11,12 @@
 
 ---
 
+<p align="center">
+  <img src="assets/apertura.svg" alt="Abriendo una caja: la ruleta frena en un repo dorado" width="100%">
+</p>
+
+<p align="center"><b><a href="https://miguelacaceresrios.github.io/pagurus/">Pruébala en línea →</a></b></p>
+
 ## Qué es
 
 Pagurus elige por ti qué repo mejorar. Escribes un usuario de GitHub, abres una caja y te toca un repo. Te pones una meta, haces commits y el repo se ilumina en tu colección.

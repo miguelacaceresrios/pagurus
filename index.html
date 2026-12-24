@@ -70,8 +70,12 @@
 </div>
 </section>
 </main>
-<script src="js/local.js"></script>
-<script src="js/actividad.js"></script>
+<script>
+// Solo existen en tu equipo (git los ignora): publicada, pedirlos solo daría 404.
+if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+  document.write('<script src="js/local.js"><\/script><script src="js/actividad.js"><\/script>');
+}
+</script>
 <script src="js/ideas.js"></script>
 <script src="js/ideas.en.js"></script>
 <script src="js/textos.js"></script>
