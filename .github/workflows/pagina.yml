@@ -5,6 +5,8 @@ name: Página
 on:
   push:
     branches: [main]
+    # Los README y las herramientas no van en la página: cambiarlos no la vuelve a publicar.
+    paths-ignore: ["**.md", "herramientas/apertura.js", ".github/workflows/pruebas.yml"]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -25,12 +27,15 @@ jobs:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - run: npm test
+      # Si GitHub falla al contar, la página se publica igual y la app estima la actividad.
       - name: Contar commits
+        continue-on-error: true
+        timeout-minutes: 15
         run: npm run medir -- "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,9 +43,9 @@ jobs:
         run: |
           mkdir sitio
           cp -r index.html manifest.webmanifest sw.js css js assets sitio/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: sitio
       - id: despliegue
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
