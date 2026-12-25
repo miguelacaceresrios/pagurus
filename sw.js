@@ -2,7 +2,7 @@
 // El flujo pagina.yml cambia "dev" por el commit publicado: cada versión tiene su propia copia.
 const COPIA = "pagurus-dev";
 const ARCHIVOS = [
-  "./", "css/pagurus.css", "assets/icono.svg", "assets/icono-192.png", "assets/icono-512.png", "manifest.webmanifest",
+  "./", "css/pagurus.css", "assets/icono.svg", "assets/icono-192.png", "assets/icono-512.png", "assets/icono-apple.png", "manifest.webmanifest",
   "js/ideas.js", "js/ideas.en.js", "js/textos.js", "js/packs.js", "js/reglas.js", "js/sorteo.js", "js/progreso.js",
   "js/github.js", "js/icono.js", "js/caja.js", "js/sonido.js", "js/app.js",
 ];
