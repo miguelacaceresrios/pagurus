@@ -7,81 +7,78 @@
   Mientras más olvidado esté, más fácil sale.
 </p>
 
-<p align="center"><a href="README.md">English</a> · Español</p>
-
-<p align="center">[![Pruebas](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml/badge.svg)](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml)</p>
-
----
+<p align="center">
+  <a href="https://miguelacaceresrios.github.io/pagurus/?lang=es"><b>Pruébala en línea →</b></a>
+  &nbsp;·&nbsp;
+  <a href="README.md">English</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml"><img src="https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml/badge.svg" alt="Pruebas" align="center"></a>
+</p>
 
 <p align="center">
   <img src="assets/apertura.svg" alt="Abriendo una caja: la ruleta frena en un repo dorado" width="100%">
 </p>
 
-<p align="center"><b><a href="https://miguelacaceresrios.github.io/pagurus/">Pruébala en línea →</a></b></p>
+## Cómo funciona
 
-## Qué es
+1. **Escribe un usuario de GitHub** (o pega la dirección del perfil).
+2. **Abre una caja**, o un lote de 3 o 5. Te toca uno de sus repos públicos.
+3. **Ponte una meta**: escribe qué vas a dejar listo en ese repo.
+4. **Haz commits y súbelos.** La meta solo se cierra si hay commits nuevos.
+5. **El repo se ilumina** en tu colección.
 
-Pagurus elige por ti qué repo mejorar. Escribes un usuario de GitHub, abres una caja y te toca un repo. Te pones una meta, haces commits y el repo se ilumina en tu colección.
-
-Solo lee repos públicos. No necesita cuenta ni instalación. Está en español e inglés.
-
-> El nombre viene del cangrejo ermitaño, que revisa conchas hasta elegir la siguiente.
+La caja queda cerrada hasta resolver todos sus repos. Puedes rendirte gratis una vez por semana; si repites, esperas 24 horas.
 
 <p align="center">
   <img src="assets/captura.png" alt="La app Pagurus con un perfil cargado y una caja cerrada" width="100%">
 </p>
 
-## Cómo se juega
+### Ideas
 
-1. Escribe un usuario de GitHub (o pega la dirección del perfil).
-2. Abre una caja, o un lote de 3 o 5.
-3. Escribe qué vas a dejar listo en cada repo que salga.
-4. Haz commits y súbelos. Sin commits nuevos la meta no se cierra.
-5. El repo mejorado queda iluminado en tu colección.
-
-La caja queda cerrada hasta resolver todos sus repos. Puedes rendirte gratis una vez por semana; si repites, esperas 24 horas.
-
-En **Ideas** hay otra caja con 160 proyectos para empezar de cero. Esa no se bloquea. Elige un pack por categoría (backend, web, móvil, juegos, datos y más), sigue un plan ya armado o crea tus propios packs con las ideas que quieras.
+¿Nada que mejorar? En **Ideas** hay otra caja con 160 proyectos para empezar de cero, en packs por categoría (backend, web, móvil, juegos, datos y más). Nunca se bloquea, trae planes listos y puedes armar tus propios packs.
 
 ## Rareza
 
-Los repos con menos actividad son los más comunes.
+Mientras menos trabajado esté un repo, más seguido sale.
 
 | Color | Repos | Probabilidad |
 | --- | --- | --- |
+| 🔵 Azul | El 45 % menos trabajado | 79,92 % |
+| 🟣 Morado | Hasta el 55 % más trabajado | 15,98 % |
+| 🩷 Rosa | Hasta el 30 % más trabajado | 3,2 % |
+| 🔴 Rojo | Hasta el 15 % más trabajado | 0,64 % |
 | 🟡 Dorado | El 5 % más trabajado | 0,26 % |
-| 🔴 Rojo | Hasta el 15 % | 0,64 % |
-| 🩷 Rosa | Hasta el 30 % | 3,2 % |
-| 🟣 Morado | Hasta el 55 % | 15,98 % |
-| 🔵 Azul | El resto | 79,92 % |
 
-Si un color queda vacío, su parte pasa a los demás. La página muestra la probabilidad real de cada repo.
+La probabilidad de cada color se reparte por igual entre sus repos. Si un color queda vacío, su parte pasa a los demás. La app siempre muestra la probabilidad real de cada repo.
 
 <details>
-<summary>Cómo se mide la actividad</summary>
+<summary>Cómo se calcula la actividad</summary>
 
-- **Medida:** cada commit vale 1 punto y pierde la mitad de su valor cada 90 días. Hay que contarlos antes (ver abajo).
-- **Estimada:** usa el tamaño del repo y la fecha del último push, con la misma pérdida de valor. Se usa para cualquier usuario no medido.
+- **Medida:** cada commit vale 1 punto y pierde la mitad de su valor cada 90 días. Se usa para el perfil del dueño del repo, contada cada día por GitHub Actions (o con `npm run medir` en tu equipo).
+- **Estimada:** usa el tamaño del repo y la fecha de su último push, con la misma pérdida de valor. Se usa para todos los demás.
 
 </details>
 
-## Empezar
+## Usarla
 
-Abre `index.html` en el navegador. Eso es todo: sin dependencias ni compilación.
+Abre la [página en línea](https://miguelacaceresrios.github.io/pagurus/?lang=es) o `index.html` en el navegador. Sin cuenta, sin dependencias, sin compilar.
 
-- Enlazar un perfil: `index.html?u=octocat`. Con `&lang=en` o `&lang=es` abre en ese idioma.
-- Publicada en la web, se puede instalar como app y funciona sin conexión.
-- El progreso se guarda en el navegador, por usuario. En **Colección** puedes descargar y restaurar una copia.
+- **Enlazar un perfil:** `?u=octocat`. Agrega `&lang=es` o `&lang=en` para elegir el idioma.
+- **Instalarla:** desde la web se instala como app y funciona sin conexión.
+- **Tu progreso** se guarda en el navegador, por usuario. En **Colección** puedes descargar y restaurar una copia.
 
-## Opcional
+## Tu propia copia
 
-**Contar commits reales** (Node 20+ y git). Crea `js/actividad.js`, que git ignora:
+1. Haz un fork del repo.
+2. En **Settings → Pages**, elige **Source: GitHub Actions**.
+3. Haz un push a `main`, o corre **Página** desde la pestaña **Actions**.
 
-```sh
-npm run medir -- tu-usuario
-```
+Queda en `https://tu-usuario.github.io/pagurus/` y cada día cuenta tus commits, así tu perfil usa la actividad medida.
 
-**Ajustes propios.** Crea `js/local.js` (también ignorado) para cargar tu usuario al abrir o dejar repos fuera:
+<details>
+<summary>Ajustes locales</summary>
+
+Crea `js/local.js` (git lo ignora) para cargar tu usuario al abrir o dejar repos fuera de la caja:
 
 ```js
 (globalThis.Pagurus ??= {}).local = {
@@ -90,15 +87,25 @@ npm run medir -- tu-usuario
 };
 ```
 
-**Pruebas:** `npm test`
+Para contar tus commits en tu equipo (Node 20+ y git), corre `npm run medir -- tu-usuario`. Crea `js/actividad.js`, que también se ignora.
 
-## Publicar en GitHub Pages
+</details>
 
-En el repo: **Settings → Pages → Source: GitHub Actions**. El flujo `pagina.yml` publica la página en cada push a `main` y una vez al día, contando antes tus commits, así tu propio perfil siempre usa la actividad medida. Queda en `https://tu-usuario.github.io/pagurus/`.
+## Desarrollo
 
-También se puede correr a mano desde la pestaña **Actions**. `pruebas.yml` corre las pruebas en cada push y pull request.
+| Comando | Qué hace |
+| --- | --- |
+| `npm test` | Corre las pruebas |
+| `npm run medir -- usuario` | Cuenta los commits de un usuario en `js/actividad.js` |
+| `node herramientas/apertura.js` | Regenera la animación de apertura en `assets/` |
+
+Flujos: `pruebas.yml` corre las pruebas en cada push y pull request; `pagina.yml` prueba, cuenta commits y publica la página.
 
 ## Límites
 
-- GitHub permite 60 consultas por hora sin iniciar sesión.
-- Pagurus comprueba que haya commits, no que la meta esté bien hecha. Eso lo decides tú.
+- Sin iniciar sesión, GitHub permite 60 consultas por hora. La app avisa cuántas quedan y cuándo se renuevan.
+- Pagurus comprueba que haya commits nuevos, no que la meta esté bien hecha. Eso lo decides tú.
+
+---
+
+<sub>El nombre viene del cangrejo ermitaño (*Pagurus*), que revisa conchas hasta elegir la siguiente.</sub>

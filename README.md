@@ -7,81 +7,78 @@
   The more forgotten it is, the more likely you are to get it.
 </p>
 
-<p align="center">English · <a href="README.es.md">Español</a></p>
-
-<p align="center">[![Pruebas](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml/badge.svg)](https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml)</p>
-
----
+<p align="center">
+  <a href="https://miguelacaceresrios.github.io/pagurus/?lang=en"><b>Try it live →</b></a>
+  &nbsp;·&nbsp;
+  <a href="README.es.md">Español</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml"><img src="https://github.com/miguelacaceresrios/pagurus/actions/workflows/pruebas.yml/badge.svg" alt="Tests" align="center"></a>
+</p>
 
 <p align="center">
   <img src="assets/apertura.en.svg" alt="Opening a case: the roulette stops on a gold repo" width="100%">
 </p>
 
-<p align="center"><b><a href="https://miguelacaceresrios.github.io/pagurus/">Try it live →</a></b></p>
+## How it works
 
-## What it is
+1. **Type a GitHub username** (or paste the profile address).
+2. **Open a case**, or a batch of 3 or 5. You get one of the user's public repos.
+3. **Set a goal**: write what you will finish in that repo.
+4. **Commit and push.** The goal only closes when there are new commits.
+5. **The repo lights up** in your collection.
 
-Pagurus picks the repo you should improve next. Type a GitHub username, open a case and you get a repo. Set a goal, make commits, and the repo lights up in your collection.
-
-It only reads public repos. No account, no install. Available in English and Spanish.
-
-> The name comes from the hermit crab, which inspects shells until it picks the next one.
+The case stays locked until you deal with every repo in it. You can give up for free once a week; do it again and you wait 24 hours.
 
 <p align="center">
   <img src="assets/captura.en.png" alt="The Pagurus app with a profile loaded and a closed case" width="100%">
 </p>
 
-## How to play
+### Ideas
 
-1. Type a GitHub username, or paste the profile address.
-2. Open one case, or a batch of 3 or 5.
-3. Write what you will finish in each repo you get.
-4. Commit and push. Without new commits the goal can't be closed.
-5. The improved repo stays lit in your collection.
-
-The case stays locked until you deal with every repo in it. You can give up for free once a week; do it again and you wait 24 hours.
-
-**Ideas** holds another case with 160 projects to start from scratch. It never locks. Choose a pack by category (backend, web, mobile, games, data and more), follow a ready-made plan, or create your own packs with the ideas you want.
+Nothing to improve? **Ideas** holds another case with 160 projects to start from scratch, in packs by category (backend, web, mobile, games, data and more). It never locks, comes with ready-made plans, and you can build your own packs.
 
 ## Rarity
 
-The least active repos are the most common.
+The less a repo has been worked on, the more often it comes out.
 
 | Color | Repos | Chance |
 | --- | --- | --- |
+| 🔵 Blue | The least worked 45% | 79.92% |
+| 🟣 Purple | Up to the top 55% | 15.98% |
+| 🩷 Pink | Up to the top 30% | 3.2% |
+| 🔴 Red | Up to the top 15% | 0.64% |
 | 🟡 Gold | The 5% most worked | 0.26% |
-| 🔴 Red | Up to 15% | 0.64% |
-| 🩷 Pink | Up to 30% | 3.2% |
-| 🟣 Purple | Up to 55% | 15.98% |
-| 🔵 Blue | The rest | 79.92% |
 
-If a color is empty, its share goes to the others. The page always shows the real chance of each repo.
+Each color's chance is split evenly among its repos. If a color is empty, its share goes to the others. The app always shows the real chance of each repo.
 
 <details>
-<summary>How activity is measured</summary>
+<summary>How activity is calculated</summary>
 
-- **Measured:** each commit is worth 1 point and loses half its value every 90 days. They must be counted first (see below).
-- **Estimated:** uses the repo's size and the date of its last push, with the same decay. Used for any user who hasn't been measured.
+- **Measured:** each commit is worth 1 point and loses half its value every 90 days. Used for the repo owner's profile, counted daily by GitHub Actions (or by `npm run medir` locally).
+- **Estimated:** uses the repo's size and the date of its last push, with the same decay. Used for everyone else.
 
 </details>
 
-## Getting started
+## Using it
 
-Open `index.html` in your browser. That's all: no dependencies, no build.
+Open the [live page](https://miguelacaceresrios.github.io/pagurus/?lang=en) or `index.html` in your browser. No account, no dependencies, no build.
 
-- Link to a profile: `index.html?u=octocat`. Add `&lang=en` or `&lang=es` to choose the language.
-- Once it is on the web, it can be installed as an app and works offline.
-- Progress is saved in the browser, per user. In **Collection** you can download and restore a copy.
+- **Link a profile:** `?u=octocat`. Add `&lang=en` or `&lang=es` to choose the language.
+- **Install it:** from the web it installs as an app and works offline.
+- **Your progress** stays in the browser, per user. In **Collection** you can download and restore a copy.
 
-## Optional
+## Your own copy
 
-**Count real commits** (Node 20+ and git). It creates `js/actividad.js`, which git ignores:
+1. Fork the repo.
+2. In **Settings → Pages**, set **Source: GitHub Actions**.
+3. Push to `main`, or run **Página** from the **Actions** tab.
 
-```sh
-npm run medir -- your-username
-```
+It goes live at `https://your-username.github.io/pagurus/`, and every day it counts your commits so your profile uses measured activity.
 
-**Your own settings.** Create `js/local.js` (also ignored) to load your user on start or keep repos out:
+<details>
+<summary>Local settings</summary>
+
+Create `js/local.js` (git ignores it) to load your user on start or keep repos out of the case:
 
 ```js
 (globalThis.Pagurus ??= {}).local = {
@@ -90,15 +87,25 @@ npm run medir -- your-username
 };
 ```
 
-**Tests:** `npm test`
+To count your commits locally (Node 20+ and git), run `npm run medir -- your-username`. It creates `js/actividad.js`, also ignored.
 
-## Publishing on GitHub Pages
+</details>
 
-In the repo: **Settings → Pages → Source: GitHub Actions**. The `pagina.yml` workflow publishes the page on every push to `main` and once a day, counting your commits first, so your own profile always uses measured activity. It is live at `https://your-username.github.io/pagurus/`.
+## Development
 
-You can also run it by hand from the **Actions** tab. `pruebas.yml` runs the tests on every push and pull request.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run medir -- user` | Counts a user's commits into `js/actividad.js` |
+| `node herramientas/apertura.js` | Regenerates the opening animation in `assets/` |
+
+Workflows: `pruebas.yml` runs the tests on every push and pull request; `pagina.yml` tests, counts commits and publishes the page.
 
 ## Limits
 
-- GitHub allows 60 requests per hour without signing in.
-- Pagurus checks that there are commits, not that the goal was done well. That part is up to you.
+- Without signing in, GitHub allows 60 requests per hour. The app tells you how many are left and when they reset.
+- Pagurus checks that there are new commits, not that the goal was done well. That part is up to you.
+
+---
+
+<sub>The name comes from the hermit crab (*Pagurus*), which inspects shells until it picks the next one.</sub>
